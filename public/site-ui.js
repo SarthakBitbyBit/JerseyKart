@@ -5,6 +5,9 @@
   const ui = {
     body: document.body,
     productGrid: $("#product-grid"),
+    footballGrid: $("#football-grid"),
+    cricketGrid: $("#cricket-grid"),
+    collectiblesGrid: $("#collectibles-grid"),
     productCount: $("#product-count"),
     activeRecommendation: $("#active-recommendation"),
     recommendationsList: $("#recommendations-list"),
@@ -16,6 +19,8 @@
     adminStats: $("#admin-stats"),
     adminOrders: $("#admin-orders"),
     inventoryReportOutput: $("#inventory-report-output"),
+    productDetailShell: $("#product-detail-section"),
+    productDetailContent: $("#product-detail-content"),
     undoStrip: $("#undo-strip"),
     toastRegion: $("#toast-region"),
     search: $("#search-input"),
@@ -24,7 +29,8 @@
     authForm: $("#auth-form"),
     checkoutForm: $("#checkout-form"),
     productForm: $("#product-form"),
-    reportThreshold: $("#report-threshold")
+    reportThreshold: $("#report-threshold"),
+    closeProductDetail: $("#close-product-detail")
   };
 
   const emptyState = (title, copy, action = "", id = "") =>
@@ -89,6 +95,8 @@
 
   function renderAdminVisibility() {
     ui.adminSection.classList.toggle("hidden", state.user?.role !== "admin");
+    $("#admin-jump").classList.toggle("hidden", state.user?.role !== "admin");
+    $("#account-jump").textContent = state.user ? "Account" : "Login";
   }
 
   function renderProductSkeletons() {
@@ -111,8 +119,29 @@
           <p class="product-desc">${esc(product.description || "Supporter-fit jersey built for match day.")}</p>
           <div class="product-actions">
             <label class="field"><span class="field-hint">Size</span><select id="size-${esc(product.id)}">${product.sizes.map((size) => `<option value="${esc(size)}">${esc(size)}</option>`).join("")}</select></label>
-            <button type="button" class="primary-btn mini-btn add-cart-btn" data-product-id="${esc(product.id)}">Add to cart</button>
-            <button type="button" class="chip-btn mini-btn recommend-btn" data-product-id="${esc(product.id)}">Recommend</button>
+            <div class="cart-item-actions">
+              <button type="button" class="primary-btn mini-btn add-cart-btn" data-product-id="${esc(product.id)}">Add to cart</button>
+              <button type="button" class="chip-btn mini-btn detail-btn" data-product-id="${esc(product.id)}">View details</button>
+            </div>
+          </div>
+        </div>
+      </article>`).join("");
+  }
+
+  function renderSectionGrid(node, products, title, copy) {
+    if (!products.length) {
+      node.innerHTML = emptyState(title, copy);
+      return;
+    }
+    node.innerHTML = products.map((product) => `
+      <article class="product-card" tabindex="0" aria-label="${esc(product.name)}">
+        <figure><img src="${esc(product.imageUrl)}" alt="${esc(product.name)}" loading="lazy" /></figure>
+        <div class="product-card-body">
+          <div class="product-meta"><span class="tag">${esc(product.sport)}</span><span class="data-pill">${money(product.finalPrice)}</span></div>
+          <h3 class="product-title">${esc(product.name)}</h3>
+          <p class="product-subtitle">${esc(product.team)} / ${esc(product.league)}</p>
+          <div class="cart-item-actions">
+            <button type="button" class="chip-btn mini-btn detail-btn" data-product-id="${esc(product.id)}">View details</button>
           </div>
         </div>
       </article>`).join("");
@@ -139,6 +168,51 @@
     }
     ui.activeRecommendation.textContent = `${payload.recommendations.length} recommendations loaded`;
     ui.recommendationsList.innerHTML = payload.recommendations.map(recommendationCard).join("");
+  }
+
+  function reviewTemplates(product) {
+    const footballReviews = [
+      { name: "Aarav, Delhi", text: "Looks sharp in person and the fit works well with cargos and sneakers." },
+      { name: "Kabir, Pune", text: "Feels premium without being overpriced. Exactly the kind of shirt I wear to screenings." },
+      { name: "Rishi, Bengaluru", text: "Good fabric, clean sponsor print, and it does not feel like cheap fan merch." }
+    ];
+    const cricketReviews = [
+      { name: "Harsh, Jaipur", text: "Lightweight, comfortable, and easy to wear beyond match day." },
+      { name: "Naman, Mumbai", text: "Color is strong, print quality is solid, and the fit feels reliable." },
+      { name: "Ishaan, Chandigarh", text: "Good pickup for the price and the detailing feels better than typical replicas." }
+    ];
+    return product.sport === "Football" ? footballReviews : cricketReviews;
+  }
+
+  function renderProductDetail(product) {
+    const reviews = reviewTemplates(product);
+    const related = state.allProducts.filter((item) => item.id !== product.id && item.sport === product.sport).slice(0, 3);
+    ui.productDetailShell.classList.remove("hidden");
+    ui.productDetailContent.innerHTML = `
+      <div class="product-detail-media">
+        <img src="${esc(product.imageUrl)}" alt="${esc(product.name)}" />
+      </div>
+      <div class="product-detail-copy">
+        <div class="product-meta"><span class="tag">${esc(product.sport)}</span><span class="data-pill">${money(product.finalPrice)}</span></div>
+        <h3 class="product-title">${esc(product.name)}</h3>
+        <p class="product-subtitle">${esc(product.team)} / ${esc(product.league)}</p>
+        <p class="product-desc">${esc(product.description || "A sharp supporter shirt for match days, screenings, and everyday rotation.")}</p>
+        <label class="field">
+          <span class="field-hint">Choose size</span>
+          <select id="detail-size-select">${product.sizes.map((size) => `<option value="${esc(size)}">${esc(size)}</option>`).join("")}</select>
+        </label>
+        <div class="cart-item-actions">
+          <button type="button" class="primary-btn add-cart-btn" data-product-id="${esc(product.id)}" data-size-source="detail">Add to cart</button>
+        </div>
+        <section>
+          <div class="section-head compact"><div><h3>Reviews</h3><p class="mini-copy">What buyers care about: fit, feel, and whether it looks right in real life.</p></div></div>
+          <div class="review-list">${reviews.map((review) => `<article class="review-card"><strong>${esc(review.name)}</strong><p>${esc(review.text)}</p></article>`).join("")}</div>
+        </section>
+        <section>
+          <div class="section-head compact"><div><h3>Related picks</h3><p class="mini-copy">More from the same lane.</p></div></div>
+          <div class="detail-related-grid">${related.map((item) => `<article class="review-card"><strong>${esc(item.name)}</strong><p>${esc(item.team)} / ${esc(item.league)}</p><button type="button" class="chip-btn mini-btn detail-btn" data-product-id="${esc(item.id)}">Open</button></article>`).join("")}</div>
+        </section>
+      </div>`;
   }
 
   function renderCart() {
@@ -227,9 +301,17 @@
     const featured = ui.featured.checked;
     state.filteredProducts = state.allProducts.filter((product) => {
       const haystack = normalize(`${product.name} ${product.team} ${product.league} ${product.sport}`);
-      return (!query || haystack.includes(query) || haystack.split(" ").some((piece) => piece && piece[0] === query[0])) && (!sport || product.sport === sport) && (!featured || product.featured);
+      return ["Football", "Cricket"].includes(product.sport) && (!query || haystack.includes(query) || haystack.split(" ").some((piece) => piece && piece[0] === query[0])) && (!sport || product.sport === sport) && (!featured || product.featured);
     });
     renderProducts();
+    renderSectionGrid(ui.footballGrid, state.allProducts.filter((product) => product.sport === "Football").slice(0, 4), "No football jerseys yet", "Football drops will land here first.");
+    renderSectionGrid(ui.cricketGrid, state.allProducts.filter((product) => product.sport === "Cricket").slice(0, 4), "No cricket picks yet", "Cricket shirts will appear here once stocked.");
+    renderSectionGrid(
+      ui.collectiblesGrid,
+      state.allProducts.filter((product) => product.featured || /retro|signed|collector|limited/i.test(`${product.name} ${product.description}`)).slice(0, 4),
+      "No collector pieces yet",
+      "Retro, limited, and signed-style drops will show here."
+    );
   }
 
   async function loadProducts(showSkeleton = true) {
@@ -308,7 +390,8 @@
   async function addToCart(productId) {
     if (!state.token) return toast("Login required", "Sign in first and then your cart will update instantly.", "error");
     const product = state.allProducts.find((item) => item.id === productId);
-    const size = $(`#size-${CSS.escape(productId)}`).value;
+    const detailButton = document.querySelector(`.add-cart-btn[data-product-id="${productId}"][data-size-source="detail"]`);
+    const size = detailButton ? $("#detail-size-select")?.value || $(`#size-${CSS.escape(productId)}`).value : $(`#size-${CSS.escape(productId)}`).value;
     const existing = state.cart.items.find((item) => item.productId === productId && item.size === size);
     const next = existing ? state.cart.items.map((item) => item.productId === productId && item.size === size ? { ...item, quantity: item.quantity + 1 } : item) : [...state.cart.items, { productId, name: product.name, size, quantity: 1, unitPrice: product.finalPrice, imageUrl: product.imageUrl }];
     setCartItems(next);
@@ -320,6 +403,23 @@
     } catch (error) {
       toast("Cart update failed", error.message, "error");
       await loadCart();
+    }
+  }
+
+  function openDetail(productId) {
+    const product = state.allProducts.find((item) => item.id === productId);
+    if (!product) {
+      return;
+    }
+    renderProductDetail(product);
+    jump("product-detail-section");
+    if (state.token) {
+      loadRecommendations(productId).catch((error) => toast("Could not load recommendations", error.message, "error"));
+    } else {
+      ui.activeRecommendation.textContent = `Based on ${product.name}`;
+      loadRecommendations(productId).catch(() => {
+        renderRecommendations();
+      });
     }
   }
 
@@ -497,6 +597,11 @@
     $("#account-jump").addEventListener("click", () => jump("account-section"));
     $("#cart-jump").addEventListener("click", () => jump("cart-section"));
     $("#admin-jump").addEventListener("click", () => jump("admin-section"));
+    $("#nav-new-arrivals").addEventListener("click", () => jump("new-arrivals-section"));
+    $("#nav-football").addEventListener("click", () => jump("football-section"));
+    $("#nav-cricket").addEventListener("click", () => jump("cricket-section"));
+    $("#nav-collectibles").addEventListener("click", () => jump("collectibles-section"));
+    ui.closeProductDetail.addEventListener("click", () => ui.productDetailShell.classList.add("hidden"));
     $$("[data-auth-mode]").forEach((button) => button.addEventListener("click", () => { clearErrors(ui.authForm); setAuthMode(button.dataset.authMode); }));
     $("#logout-btn").addEventListener("click", () => {
       clearUndo();
@@ -508,6 +613,7 @@
       persistSession();
       renderAccount();
       renderAdminVisibility();
+      $("#admin-jump").classList.add("hidden");
       renderCart();
       renderOrders();
       renderAdmin();
@@ -528,14 +634,14 @@
     $("#run-report").addEventListener("click", () => generateInventoryReport($("#run-report")).catch((error) => toast("Report generation failed", error.message, "error")));
     document.body.addEventListener("click", (event) => {
       const add = event.target.closest(".add-cart-btn");
-      const recommend = event.target.closest(".recommend-btn");
+      const detail = event.target.closest(".detail-btn");
       const remove = event.target.closest(".remove-cart-btn");
       const qty = event.target.closest(".cart-qty-btn");
       const admin = event.target.closest(".admin-status-btn");
       const invoice = event.target.closest(".invoice-btn");
       const empty = event.target.closest("[data-empty-action]");
       if (add) addToCart(add.dataset.productId);
-      if (recommend) loadRecommendations(recommend.dataset.productId).catch((error) => toast("Could not load recommendations", error.message, "error"));
+      if (detail) openDetail(detail.dataset.productId);
       if (remove) removeWithUndo(remove.dataset.productId, remove.dataset.size);
       if (qty) updateQty(qty.dataset.productId, qty.dataset.size, Number(qty.dataset.delta));
       if (admin) updateAdminStatus(admin.dataset.orderId);
@@ -551,6 +657,7 @@
     setAuthMode("login");
     renderAccount();
     renderAdminVisibility();
+    $("#admin-jump").classList.toggle("hidden", state.user?.role !== "admin");
     renderCart();
     renderOrders();
     renderAdmin();

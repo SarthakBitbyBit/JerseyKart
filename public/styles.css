@@ -145,6 +145,7 @@ a {
 }
 
 .topbar,
+.topbar-links,
 .topbar-actions,
 .hero-actions,
 .section-head,
@@ -235,6 +236,10 @@ h3 {
   align-items: stretch;
 }
 
+.hero-grid-premium {
+  grid-template-columns: minmax(0, 1.2fr) minmax(320px, 480px);
+}
+
 .hero-copy {
   padding: clamp(12px, 2vw, 18px);
 }
@@ -285,12 +290,96 @@ h3 {
   color: var(--muted);
 }
 
+.hero-feature {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: linear-gradient(180deg, rgba(20, 18, 16, 0.02), rgba(20, 18, 16, 0.12));
+}
+
+.hero-feature-image {
+  min-height: 420px;
+}
+
+.hero-feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-feature-copy {
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.topbar-links {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav-link-btn {
+  min-height: 42px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color var(--motion), background var(--motion);
+}
+
+.nav-link-btn:hover {
+  color: var(--text);
+  background: var(--surface-soft);
+}
+
 .app-grid {
   margin-top: 22px;
   display: grid;
   grid-template-columns: 280px minmax(0, 1fr) 390px;
   gap: 20px;
   align-items: start;
+}
+
+.storefront-grid {
+  grid-template-columns: minmax(0, 1fr) 390px;
+}
+
+.storefront-main {
+  display: grid;
+  gap: 18px;
+}
+
+.store-search {
+  padding: 18px;
+}
+
+.store-filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.search-field {
+  min-width: 0;
+}
+
+.compact-field {
+  min-width: 0;
+}
+
+.merchandising-section {
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.customer-rail {
+  display: grid;
+  gap: 18px;
 }
 
 .rail,
@@ -368,7 +457,7 @@ h3 {
 
 .product-card figure {
   margin: 0;
-  height: 250px;
+  height: 280px;
   background: var(--surface-soft);
 }
 
@@ -393,6 +482,11 @@ h3 {
 .product-desc {
   margin: 0;
   color: var(--muted);
+}
+
+.product-actions {
+  display: grid;
+  gap: 10px;
 }
 
 .data-pill,
@@ -652,6 +746,66 @@ h3 {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+.product-detail-shell {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+  box-shadow: var(--shadow-lg);
+}
+
+.product-detail-content {
+  display: grid;
+  grid-template-columns: minmax(320px, 520px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.product-detail-media {
+  border-radius: 24px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.product-detail-media img {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  object-fit: cover;
+}
+
+.product-detail-copy,
+.review-list,
+.detail-related-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.review-card {
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.review-card p,
+.review-card strong {
+  margin: 0;
+}
+
+.file-path {
+  display: inline-block;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  word-break: break-all;
+  font-size: 0.85rem;
+}
+
 .file-path {
   display: inline-block;
   padding: 8px 10px;
@@ -769,17 +923,10 @@ h3 {
 }
 
 @media (max-width: 1180px) {
-  .app-grid {
+  .app-grid,
+  .storefront-grid,
+  .product-detail-content {
     grid-template-columns: 1fr;
-  }
-
-  .rail-left,
-  .rail-right {
-    order: 1;
-  }
-
-  .content-panel {
-    order: 0;
   }
 
   .admin-grid {
@@ -790,14 +937,18 @@ h3 {
 @media (max-width: 900px) {
   .hero-grid,
   .topbar,
-  .topbar-actions {
-    grid-template-columns: 1fr;
+  .topbar-actions,
+  .topbar-links {
     flex-wrap: wrap;
   }
 
   .topbar,
   .hero-grid {
     display: grid;
+  }
+
+  .store-filter-bar {
+    grid-template-columns: 1fr;
   }
 
   .topbar-actions {

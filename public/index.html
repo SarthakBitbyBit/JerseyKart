@@ -23,134 +23,154 @@
       <header class="hero-shell">
         <nav class="topbar" aria-label="Primary">
           <div class="brand-lockup">
-            <p class="eyebrow">Built for Indian matchday culture</p>
+            <p class="eyebrow">Football first. Collector approved.</p>
             <a href="/" class="brand-wordmark" aria-label="JerseyKart home">JerseyKart</a>
+          </div>
+
+          <div class="topbar-links" aria-label="Store sections">
+            <button id="nav-new-arrivals" type="button" class="nav-link-btn">New Arrivals</button>
+            <button id="nav-football" type="button" class="nav-link-btn">Football</button>
+            <button id="nav-cricket" type="button" class="nav-link-btn">Cricket</button>
+            <button id="nav-collectibles" type="button" class="nav-link-btn">Collectibles</button>
           </div>
 
           <div class="topbar-actions">
             <button id="theme-toggle" type="button" class="chip-btn" aria-label="Toggle dark mode">Theme</button>
-            <button id="account-jump" type="button" class="chip-btn">Account</button>
+            <button id="account-jump" type="button" class="chip-btn">Login</button>
             <button id="cart-jump" type="button" class="chip-btn">Cart</button>
-            <button id="admin-jump" type="button" class="primary-btn">Admin</button>
+            <button id="admin-jump" type="button" class="primary-btn hidden">Admin</button>
           </div>
         </nav>
 
-        <section class="hero-grid">
+        <section class="hero-grid hero-grid-premium">
           <div class="hero-copy">
-            <p class="hero-kicker">Cricket, football, kabaddi, and club culture</p>
-            <h1>Jerseys with stadium energy, not template-store energy.</h1>
+            <p class="hero-kicker">Streetwear football culture meets everyday matchday buying</p>
+            <h1>Affordable jerseys, rare drops, and collector pieces worth showing off.</h1>
             <p class="hero-lead">
-              Browse new drops, buy in INR, check out with COD, UPI, or Razorpay-ready flow, and manage inventory from
-              the same live backend.
+              Shop club shirts, retro classics, premium signed pieces, and cricket essentials priced in INR for fans in India following the global game.
             </p>
 
             <div class="hero-actions">
-              <button id="shop-now" type="button" class="primary-btn">Shop latest drops</button>
-              <button id="view-orders" type="button" class="chip-btn">View your orders</button>
+              <button id="shop-now" type="button" class="primary-btn">Shop New Arrivals</button>
+              <button id="view-orders" type="button" class="chip-btn">Track Orders</button>
             </div>
 
             <ul class="hero-points" aria-label="Store highlights">
-              <li>Instant UI feedback and optimistic cart updates</li>
-              <li>Accessible keyboard-first admin and checkout flows</li>
-              <li>Responsive storefront that keeps the same power on mobile</li>
+              <li>European clubs, international football, and Indian football in one feed</li>
+              <li>Retro shirts, limited drops, and signed collector pieces</li>
+              <li>Football first, cricket always close by</li>
             </ul>
           </div>
 
-          <div class="hero-metrics card-surface">
-            <div class="metric-card">
-              <span class="metric-label">Checkout</span>
-              <strong>INR native</strong>
-              <p>Built around Indian addresses, PIN codes, and local payment expectations.</p>
+          <div class="hero-feature card-surface">
+            <div class="hero-feature-image">
+              <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=1400&q=80" alt="Premium football jersey hero image" />
             </div>
-            <div class="metric-card">
-              <span class="metric-label">Catalog</span>
-              <strong>Multi-sport</strong>
-              <p>Cricket, football, and kabaddi in one feed with filters that work across touch and keyboard.</p>
-            </div>
-            <div class="metric-card">
-              <span class="metric-label">Admin</span>
-              <strong>Live status</strong>
-              <p>Update inventory and order states without switching to a separate app.</p>
+            <div class="hero-feature-copy">
+              <span class="metric-label">Featured drop</span>
+              <strong>Collector-ready match shirts</strong>
+              <p>From everyday fanwear to framed-piece energy, built for supporters who care what they wear.</p>
             </div>
           </div>
         </section>
       </header>
 
-      <main id="main-content" class="app-grid">
-        <aside class="rail rail-left card-surface" aria-label="Filters">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Discover</p>
-              <h2>Find your club fit</h2>
-            </div>
-          </div>
-
-          <form id="filter-form" class="stack-form" novalidate>
-            <div class="field">
-              <label for="search-input">Search</label>
-              <input
-                id="search-input"
-                name="search"
-                type="search"
-                placeholder="Team, league, jersey, or sport"
-                autocomplete="off"
-                aria-describedby="search-help"
-              />
-              <p id="search-help" class="field-hint">Search tolerates loose matching and formatting differences.</p>
-            </div>
-
-            <div class="field">
-              <label for="sport-filter">Sport</label>
-              <select id="sport-filter" name="sport">
-                <option value="">All sports</option>
-                <option value="Cricket">Cricket</option>
-                <option value="Football">Football</option>
-                <option value="Kabaddi">Kabaddi</option>
-              </select>
-            </div>
-
-            <div class="toggle-row">
-              <label class="toggle-pill" for="featured-filter">
-                <input id="featured-filter" type="checkbox" />
-                <span>Featured only</span>
-              </label>
-            </div>
-          </form>
-
-          <section class="info-panel">
-            <h3>What makes this feel faster</h3>
-            <p>Product cards skeleton-load, cart changes show instantly, and destructive actions give you undo time.</p>
-          </section>
-        </aside>
-
-        <section class="content-panel">
-          <div class="section-head">
-            <div>
-              <p class="eyebrow">Storefront</p>
-              <h2>Latest Drops</h2>
-            </div>
-
-            <div class="section-actions">
-              <span id="product-count" class="data-pill" aria-live="polite">0 jerseys</span>
-              <span id="active-recommendation" class="data-pill tag-neutral" aria-live="polite">No recommendations loaded</span>
+      <main id="main-content" class="app-grid storefront-grid">
+        <section class="content-panel storefront-main">
+          <section class="store-search card-surface panel-block" aria-label="Search and filter">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Browse the store</p>
+                <h2>Find your next shirt</h2>
+              </div>
               <button id="refresh-products" type="button" class="chip-btn">Refresh</button>
             </div>
-          </div>
 
-          <div id="product-grid" class="product-grid" aria-live="polite"></div>
+            <form id="filter-form" class="store-filter-bar" novalidate>
+              <div class="field search-field">
+                <label for="search-input">Search</label>
+                <input
+                  id="search-input"
+                  name="search"
+                  type="search"
+                  placeholder="Club, nation, player vibe, retro, collector..."
+                  autocomplete="off"
+                />
+              </div>
+
+              <div class="field compact-field">
+                <label for="sport-filter">Sport</label>
+                <select id="sport-filter" name="sport">
+                  <option value="">All</option>
+                  <option value="Football">Football</option>
+                  <option value="Cricket">Cricket</option>
+                </select>
+              </div>
+
+              <label class="toggle-pill" for="featured-filter">
+                <input id="featured-filter" type="checkbox" />
+                <span>Collector picks only</span>
+              </label>
+            </form>
+          </section>
+
+          <section id="new-arrivals-section" class="panel-block merchandising-section" aria-labelledby="new-arrivals-title">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Shop</p>
+                <h2 id="new-arrivals-title">New Arrivals</h2>
+              </div>
+              <div class="section-actions">
+                <span id="product-count" class="data-pill" aria-live="polite">0 jerseys</span>
+              </div>
+            </div>
+            <div id="product-grid" class="product-grid" aria-live="polite"></div>
+          </section>
+
+          <section id="football-section" class="panel-block merchandising-section" aria-labelledby="football-title">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Football First</p>
+                <h2 id="football-title">Football Jerseys</h2>
+              </div>
+            </div>
+            <div id="football-grid" class="product-grid" aria-live="polite"></div>
+          </section>
+
+          <section id="cricket-section" class="panel-block merchandising-section" aria-labelledby="cricket-title">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Secondary Lane</p>
+                <h2 id="cricket-title">Cricket Picks</h2>
+              </div>
+            </div>
+            <div id="cricket-grid" class="product-grid" aria-live="polite"></div>
+          </section>
+
+          <section id="collectibles-section" class="panel-block merchandising-section" aria-labelledby="collectibles-title">
+            <div class="section-head compact">
+              <div>
+                <p class="eyebrow">Collector's Shelf</p>
+                <h2 id="collectibles-title">Retro, Limited, Signed</h2>
+              </div>
+            </div>
+            <div id="collectibles-grid" class="product-grid" aria-live="polite"></div>
+          </section>
 
           <section class="card-surface panel-block" aria-labelledby="recommendations-title">
             <div class="section-head compact">
               <div>
-                <h3 id="recommendations-title">You may also like</h3>
-                <p class="mini-copy">Python-ranked related jerseys based on sport, team, league, price, and size overlap.</p>
+                <p class="eyebrow">For You</p>
+                <h2 id="recommendations-title">Recommendations</h2>
+                <p class="mini-copy">Unlocks after you view a jersey or sign in and start exploring.</p>
               </div>
+              <span id="active-recommendation" class="data-pill tag-neutral" aria-live="polite">Browse a jersey to personalise</span>
             </div>
             <div id="recommendations-list" class="product-grid recommendation-grid" aria-live="polite"></div>
           </section>
         </section>
 
-        <aside class="rail rail-right">
+        <aside class="rail rail-right customer-rail">
           <section id="account-section" class="card-surface panel-block" aria-labelledby="account-title">
             <div class="section-head compact">
               <h2 id="account-title">Account</h2>
@@ -274,7 +294,7 @@
             <div class="section-head compact">
               <div>
                 <h2 id="orders-title">Orders</h2>
-                <p class="mini-copy">Clear states, clear totals, and real dates.</p>
+                <p class="mini-copy">Track deliveries and generate invoices for your orders.</p>
               </div>
               <button id="refresh-orders" type="button" class="chip-btn">Reload</button>
             </div>
@@ -283,6 +303,17 @@
           </section>
         </aside>
       </main>
+
+      <section id="product-detail-section" class="product-detail-shell hidden" aria-labelledby="product-detail-title">
+        <div class="section-head compact">
+          <div>
+            <p class="eyebrow">Product Detail</p>
+            <h2 id="product-detail-title">Jersey Detail</h2>
+          </div>
+          <button id="close-product-detail" type="button" class="chip-btn">Close</button>
+        </div>
+        <div id="product-detail-content" class="product-detail-content"></div>
+      </section>
 
       <section id="admin-section" class="admin-shell hidden" aria-labelledby="admin-title">
         <div class="section-head">
