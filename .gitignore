@@ -1,0 +1,5 @@
+node_modules/
+.env
+npm-debug.log*
+reports/
+python_service/__pycache__/

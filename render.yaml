@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: jerseykart-india
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: FRONTEND_URL
+        value: "*"
+      - key: DEFAULT_CURRENCY
+        value: INR
+      - key: SHIPPING_FLAT_FEE
+        value: 99
+      - key: FREE_SHIPPING_MIN_ORDER
+        value: 2499
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: india_jersey_store
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@jerseykart.in
+      - key: ADMIN_PASSWORD
+        sync: false

@@ -1,0 +1,30 @@
+{
+  "name": "india-sports-jersey-backend",
+  "version": "1.0.0",
+  "description": "Full-stack online sports jersey store for India",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "keywords": [
+    "sports",
+    "jersey",
+    "india",
+    "ecommerce",
+    "backend",
+    "frontend",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.15.1",
+    "morgan": "^1.10.0"
+  }
+}
